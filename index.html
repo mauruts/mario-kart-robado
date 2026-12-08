@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mario Kart Robado — Guía de juego</title>
+<meta name="theme-color" content="#f0f0f1">
+<meta name="description" content="Reglas y cartas del Mario Kart Robado.">
+<style>
+@font-face{
+  font-family:"SuperMario256";
+  src:url("fonts/SuperMario256.ttf") format("truetype");
+  font-weight:400;
+  font-display:swap;
+}
+
+:root{
+  --grey:#f0f0f1;
+  --yellow:#fce15b;
+  --stroke:#e2e2e2;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mario:"SuperMario256",var(--sans);
+  --gutter:16px;
+}
+
+*{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--grey);
+  overflow-x:hidden;
+  font-family:var(--sans);
+  color:#000;
+}
+
+/* Full-bleed on every phone; the cap only ever applies on a desktop window. */
+.page{width:100%;margin:0 auto}
+
+img{border:0}
+
+/* Illustrations are composed at a fixed size in the design, so each one is a
+   box with that aspect ratio and everything inside is positioned in percent.
+   It shrinks to fit a narrow phone and never exceeds its drawn size. */
+.art{position:relative;flex:none;container-type:inline-size}
+.rot{position:absolute;display:flex;align-items:center;justify-content:center}
+.rot img{display:block}
+
+/* ---------- Header ---------- */
+
+.header{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:70px;
+  padding:100px 32px;
+  background:url("assets/pattern.webp") center/cover no-repeat,var(--grey);
+}
+
+.brand{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;container-type:inline-size}
+
+.logo{display:block;width:100%;height:auto;aspect-ratio:4096/414}
+
+/* Gradient fill and black outline are separate layers: background-clip:text
+   can't coexist with a stroke on one element. */
+.robado{
+  position:relative;
+  display:inline-block;
+  margin:0;
+  font-family:var(--mario);
+  font-size:11.834cqw;
+  line-height:1.15;
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+.robado span{display:block}
+.robado-stroke{-webkit-text-stroke:.15em #000;color:#000}
+.robado-fill{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,#db1d13,#ff9690);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* Widths are a share of the column so the art grows with the phone, capped so
+   it can't run away on a wide window. The percentages are the design ratios. */
+.hero{width:97%;aspect-ratio:328/245.713}
+.hero-mario{position:absolute;left:0;top:27.606%;width:34.375%;height:43.953%}
+.hero-koopa{position:absolute;left:25.375%;top:0;width:74.625%;height:100%}
+
+.header-fade{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:130px;
+  background:linear-gradient(to bottom,rgba(240,240,241,0),var(--grey));
+}
+
+/* ---------- Section titles ---------- */
+
+.section-title{
+  margin:0;
+  font-family:var(--mario);
+  font-weight:400;
+  font-size:min(37px,9.2vw);
+  line-height:normal;
+  text-align:center;
+}
+
+/* ---------- Rules ---------- */
+
+.rules{background:var(--grey);padding:40px 0 140px}
+.steps{display:flex;flex-direction:column;gap:80px;margin-top:50px;padding:0 var(--gutter)}
+
+.step{display:flex;flex-direction:column;align-items:center;gap:30px}
+
+.step-head{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 10px}
+.step-title{display:flex;align-items:center;gap:10px}
+
+.step-num{
+  flex:none;
+  width:32px;height:32px;
+  border-radius:50%;
+  background:#000;color:#fff;
+  font-family:var(--mario);
+  font-size:20px;
+  display:flex;align-items:center;justify-content:center;
+  padding-top:3px;
+}
+
+.step-title h2{
+  margin:0;
+  font-family:var(--mario);
+  font-weight:400;
+  font-size:min(26px,6.4vw);
+  line-height:normal;
+  padding-top:6px;
+}
+
+.step-desc,.step-note{margin:0;font-size:16px;font-weight:500;line-height:normal;text-align:center}
+.step-note{width:100%}
+
+/* Step 1 — two character cards */
+.art-start{width:61.6%;aspect-ratio:228/211.8}
+
+/* Step 2 — turn order */
+.chars{width:100%;aspect-ratio:370/86.263}
+.char{position:absolute;top:23.185%;width:17.909%;aspect-ratio:1;border-radius:50%}
+.char-img{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.char-img img{position:absolute;left:0;top:0;width:100%;height:100%}
+.turno{position:absolute;right:-28.206%;top:-39.237%;width:67.834%;height:58.86%}
+.turno img{display:block;width:100%;height:100%}
+.turno b{
+  position:absolute;left:50%;top:30.77%;transform:translateX(-50%);
+  font-family:var(--mario);font-weight:400;font-size:5.135cqw;line-height:normal;
+}
+
+/* Step 3 — grab or steal */
+.art-play{width:93.2%;aspect-ratio:344.756/193.705}
+.avatar{position:relative;flex:none;border:2px solid var(--stroke);background:#fff;border-radius:50%;overflow:hidden}
+.avatar img{position:absolute;left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px);transform:scaleX(-1)}
+.avatar--big{position:absolute;left:0;top:25.962%;width:23.205%;aspect-ratio:1}
+.players{position:absolute;left:52.141%;top:74.187%;width:47.859%;display:flex;align-items:center;gap:4.545%}
+.players .avatar{width:30.303%;aspect-ratio:1}
+.scribble{
+  position:absolute;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mario);font-size:2.9cqw;letter-spacing:.04em;white-space:nowrap;
+}
+
+/* Step 4 — steal counter */
+.flow{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;padding:0 30px}
+.flow-row{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.flow-arrow{display:block;width:18px;height:14.7279px;transform:rotate(90deg)}
+
+.pill{
+  position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:4px;
+  min-height:34px;padding:4px 8px 4px 6px;
+  background:#fff;border:2px solid var(--stroke);border-radius:999px;
+  font-size:14px;font-weight:500;text-align:center;
+}
+.pill-av{flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden}
+.pill-av img{display:block;width:100%;height:100%;transform:scaleX(-1)}
+
+.gift{display:flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.gift-img{position:relative;flex:0 1 138.462px;aspect-ratio:138.462/80;overflow:hidden}
+.gift-img img{position:absolute;left:0;top:-12.92%;width:100%;height:126.32%}
+.blocks{display:flex;align-items:center;flex:none}
+.blk{
+  width:32px;height:32px;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",var(--sans);
+  font-size:26.667px;line-height:32px;text-align:center;letter-spacing:1.0667px;
+}
+.blk--spent{filter:grayscale(1);opacity:.45}
+
+/* Step 5 — the item cards fanned out */
+.art-fan{width:94.6%;aspect-ratio:350/149.875}
+.art-fan img{border-radius:6px}
+
+/* Step 6 — blue shell */
+.art-final{width:42.6%;aspect-ratio:157.571/200.75}
+
+/* ---------- Cards ---------- */
+
+.cards{position:relative;background:var(--yellow);padding:90px var(--gutter) 60px}
+.cards .section-title{line-height:31px}
+
+.block-cards{position:absolute;top:0;left:50%;transform:translateX(-50%);width:156.819px;height:0}
+.block-cards img{border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.21),0 6px 16px rgba(0,0,0,.14)}
+
+.card-list{list-style:none;margin:50px 0 0;padding:0;display:flex;flex-direction:column;gap:40px}
+.carta{display:flex;gap:10px;align-items:flex-start}
+
+.carta-icon{position:relative;flex:none;width:72px;height:72px}
+.carta-icon::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.1);border-radius:28px}
+.carta-item{
+  position:absolute;left:6px;top:6px;
+  width:60px;height:60px;padding:6px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:7.2px;overflow:hidden;
+}
+.carta-item img{display:block;max-width:100%;max-height:100%}
+.carta-item img.flip{transform:scaleX(-1)}
+
+.carta-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:4px}
+.carta-name{display:flex;align-items:center;gap:5px}
+.carta-name h3{margin:0;font-size:16px;font-weight:700;line-height:normal}
+.qty{
+  flex:none;width:20px;height:20px;border-radius:50%;
+  background:#000;color:#fff;
+  font-size:10px;font-weight:700;line-height:11px;
+  display:flex;align-items:center;justify-content:center;
+}
+.carta-body p{margin:0 0 8px;font-size:14px;font-weight:400;line-height:normal}
+.carta-body p:last-child{margin-bottom:0}
+
+/* ---------- Finish line ---------- */
+
+.finish{
+  position:relative;height:517px;overflow:hidden;
+  background:linear-gradient(0deg,#915a00 0%,rgba(252,225,91,0) 100%),var(--yellow);
+}
+.finish-crowd{position:absolute;bottom:-28.14px;left:calc(50% + 116.5px);transform:translateX(-50%);width:759px;height:419px;overflow:hidden}
+.finish-crowd img{position:absolute;left:-.01%;top:-51.07%;width:100.02%;height:151.07%}
+.finish-lakitu{position:absolute;bottom:317.86px;left:calc(50% + 95.5px);transform:translateX(-50%);width:123px;height:199px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="assets/logo.webp" alt="Mario Kart">
+      <p class="robado">
+        <span class="robado-stroke" aria-hidden="true">robado</span>
+        <span class="robado-fill">robado</span>
+      </p>
+    </div>
+    <div class="art hero">
+      <img class="hero-mario" src="assets/hero-mario.webp" alt="">
+      <img class="hero-koopa" src="assets/hero-koopa.webp" alt="">
+    </div>
+    <div class="header-fade"></div>
+  </header>
+
+  <section class="rules">
+    <h1 class="section-title">guia de juego</h1>
+
+    <div class="steps">
+
+      <article class="step">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">1</span><h2>inicio</h2></div>
+          <p class="step-desc">Cada jugador saca al azar una carta de personaje y una carta de ítem, sin mirar los mazos.</p>
+        </div>
+        <div class="art art-start">
+          <div class="rot" style="left:0;top:0;width:65.242%;height:88.154%">
+            <img src="assets/card-back.webp" alt="" style="width:83.886%;height:91.046%;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.17);transform:rotate(-8.58deg)">
+          </div>
+          <div class="rot" style="left:34.127%;top:11.403%;width:65.873%;height:88.597%">
+            <img src="assets/card-mario.webp" alt="" style="width:83.084%;height:90.59%;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.17);transform:rotate(9.14deg)">
+          </div>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">2</span><h2>orden de turnos</h2></div>
+          <p class="step-desc">Todos dan vuelta su carta de personaje. El número define el orden de los turnos.</p>
+        </div>
+        <div class="art chars">
+          <div class="char" style="left:5.405%;background:red">
+            <div class="char-img"><img src="assets/char-toad.png" alt=""></div>
+            <span class="turno"><img src="assets/bubble-turno.svg" alt=""><b>1</b></span>
+          </div>
+          <div class="char" style="left:28.265%;background:#c77005">
+            <div class="char-img"><img src="assets/char-bowser.png" alt=""></div>
+            <span class="turno"><img src="assets/bubble-turno.svg" alt=""><b>2</b></span>
+          </div>
+          <div class="char" style="left:51.124%;background:#161c20">
+            <div class="char-img"><img src="assets/char-boo.png" alt="" style="left:9.14%;top:11.68%;width:81.95%;height:81.95%"></div>
+            <span class="turno"><img src="assets/bubble-turno.svg" alt=""><b>3</b></span>
+          </div>
+          <div class="char" style="left:73.983%;background:#e6449d">
+            <div class="char-img"><img src="assets/char-peach.png" alt="" style="left:6.28%;top:4.26%;width:88.24%;height:88.24%"></div>
+            <span class="turno"><img src="assets/bubble-turno.svg" alt=""><b>4</b></span>
+          </div>
+        </div>
+        <p class="step-note">La carta de ítem se mira en secreto y no se muestra hasta usarla.</p>
+      </article>
+
+      <article class="step">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">3</span><h2>turnos y jugadas</h2></div>
+          <p class="step-desc">Cada jugador tiene su <b>turno</b> y hace una <b>jugada</b>: agarrar un regalo del montón o robarle el regalo a otro jugador.</p>
+        </div>
+        <div class="art art-play">
+          <div class="rot" style="left:55.692%;top:0;width:36.305%;height:69.724%">
+            <img src="assets/gift-cube.webp" alt="" style="width:83.936%;height:87%;transform:rotate(-10.77deg)">
+          </div>
+          <div class="avatar avatar--big"><img src="assets/av-daisy.png" alt=""></div>
+          <div class="players">
+            <div class="avatar"><img src="assets/av-dk.png" alt=""></div>
+            <div class="avatar"><img src="assets/av-wario.png" alt=""></div>
+            <div class="avatar"><img src="assets/av-birdo.png" alt=""></div>
+          </div>
+          <img src="assets/arrow-agarrar.svg" alt="" style="position:absolute;left:26.506%;top:15.299%;width:23.785%;height:13.761%">
+          <div class="scribble" style="left:28.748%;top:8.265%;width:15.072%;height:10.591%">
+            <span style="transform:rotate(-12.16deg)">agarrar</span>
+          </div>
+          <div class="scribble" style="left:25.989%;top:83.535%;width:10.642%;height:12.895%">
+            <span style="transform:rotate(26.43deg)">robar</span>
+          </div>
+          <div class="rot" style="left:22.734%;top:69.327%;width:24.061%;height:21.057%">
+            <div style="position:relative;width:96.44%;height:53.967%;transform:rotate(14.06deg) scaleY(-1)">
+              <img src="assets/arrow-robar.svg" alt="" style="position:absolute;left:-1.25%;top:-16.56%;width:102.5%;height:121.1%">
+            </div>
+          </div>
+        </div>
+        <p class="step-note">Cuando le roban a un jugador, este pasa a hacer otra jugada. El turno termina cuando alguien abre un regalo del montón.</p>
+      </article>
+
+      <article class="step">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">4</span><h2>regalos robados</h2></div>
+          <p class="step-desc">Cada regalo tiene un contador de robos y, después de 2 robos, queda bloqueado.</p>
+        </div>
+        <div class="flow">
+          <div class="flow-row">
+            <div class="pill"><span class="pill-av"><img src="assets/av-monty.png" alt=""></span>Monty abre un regalo</div>
+            <div class="gift">
+              <div class="gift-img"><img src="assets/regalo-kart.webp" alt=""></div>
+              <div class="blocks"><span class="blk blk--spent">🚫</span><span class="blk blk--spent">🚫</span></div>
+            </div>
+          </div>
+          <img class="flow-arrow" src="assets/arrow-down.svg" alt="">
+          <div class="flow-row">
+            <div class="pill"><span class="pill-av"><img src="assets/av-yoshi.png" alt=""></span>Yoshi lo roba</div>
+            <div class="gift">
+              <div class="gift-img"><img src="assets/regalo-kart.webp" alt=""></div>
+              <div class="blocks"><span class="blk">🚫</span><span class="blk blk--spent">🚫</span></div>
+            </div>
+          </div>
+          <img class="flow-arrow" src="assets/arrow-down.svg" alt="">
+          <div class="flow-row">
+            <div class="pill"><span class="pill-av"><img src="assets/av-waluigi.png" alt=""></span>Waluigi lo roba y queda bloqueado</div>
+            <div class="gift">
+              <div class="gift-img"><img src="assets/regalo-kart.webp" alt=""></div>
+              <div class="blocks"><span class="blk">🚫</span><span class="blk">🚫</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="step-note">Las cartas no aumentan ni reinician el contador. El contador de cada regalo se mantiene aunque vuelva al montón o cambie de manos por efecto de una carta. La única excepción es la Flor de Fuego, que bloquea un regalo al descongelarlo.</p>
+      </article>
+
+      <article class="step">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">5</span><h2>cartas</h2></div>
+          <p class="step-desc">Dependiendo de la carta, la podés usar en tu jugada, en tu turno, entre turnos o al final del juego.</p>
+        </div>
+        <div class="art art-fan">
+          <div class="rot" style="left:0;top:7.306%;width:29.697%;height:88.215%">
+            <img src="assets/fan-bombita.webp" alt="" style="width:86.272%;height:92.398%;box-shadow:-4px 3px 10px rgba(0,0,0,.1);transform:rotate(7.03deg)">
+          </div>
+          <div class="rot" style="left:19.583%;top:6.105%;width:30.241%;height:89.062%">
+            <img src="assets/fan-banana.webp" alt="" style="width:84.722%;height:91.52%;box-shadow:-4px 3px 10px rgba(0,0,0,.1);transform:rotate(-8.02deg)">
+          </div>
+          <div class="rot" style="left:70.434%;top:7.413%;width:29.567%;height:88.011%">
+            <img src="assets/fan-caparazon.webp" alt="" style="width:86.652%;height:92.613%;box-shadow:3px 3px 10px rgba(0,0,0,.1);transform:rotate(-6.79deg)">
+          </div>
+          <div class="rot" style="left:51.237%;top:9.548%;width:30.066%;height:88.791%">
+            <img src="assets/fan-estrellita.webp" alt="" style="width:85.214%;height:91.799%;box-shadow:3px 3px 10px rgba(0,0,0,.1);transform:rotate(7.7deg)">
+          </div>
+          <div class="rot" style="left:34.443%;top:0;width:33.323%;height:100%">
+            <img src="assets/fan-center.webp" alt="" style="width:88.166%;height:93.467%;box-shadow:0 3px 8px 3px rgba(0,0,0,.1);transform:rotate(5.88deg)">
+          </div>
+        </div>
+        <p class="step-note">Durante el juego, cada jugador puede usar su carta de ítem una sola vez, excepto la Estrellita, que tiene 3 usos. Cada carta se usa en el momento indicado.</p>
+      </article>
+
+      <article class="step">
+        <div class="step-head">
+          <div class="step-title"><span class="step-num">6</span><h2>final</h2></div>
+          <p class="step-desc">Después del último turno, el jugador que tenga el Caparazón Azul debe usarlo para cambiar su regalo por el de otro jugador, aunque no quiera. Solo la Estrellita y la Flor de Hielo lo bloquean.</p>
+        </div>
+        <div class="art art-final">
+          <div class="rot" style="left:0;top:0;width:100%;height:100%">
+            <img src="assets/card-caparazon-azul.webp" alt="" style="width:86.563%;height:92.563%;border-radius:6px;box-shadow:3px 3px 10px rgba(0,0,0,.1);transform:rotate(6.84deg)">
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="block-cards">
+      <div class="rot" style="left:0;top:-66.73px;width:101.222px;height:120.622px">
+        <img src="assets/block-card.png" alt="" style="width:76.44px;height:104.135px;transform:rotate(-15.31deg)">
+      </div>
+      <div class="rot" style="left:34.89px;top:-70px;width:87.436px;height:111.915px">
+        <img src="assets/block-card.png" alt="" style="width:76.44px;height:104.135px;transform:rotate(6.32deg)">
+      </div>
+      <div class="rot" style="left:54.39px;top:-62.7px;width:102.429px;height:121.31px">
+        <img src="assets/block-card.png" alt="" style="width:76.44px;height:104.135px;transform:rotate(16.18deg)">
+      </div>
+    </div>
+
+    <h2 class="section-title">cartas</h2>
+
+    <ul class="card-list">
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-banana.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Banana</h3><span class="qty">x6</span></div>
+          <div class="carta-body">
+            <p>Cuando te roban mediante un robo normal o un Caparazón Verde, usala para frenarlo. Luego, el ladrón hace otra jugada: abre un regalo del montón o roba otro regalo que no sea el tuyo.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-caparazon-verde.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Caparazón Verde</h3><span class="qty">x5</span></div>
+          <div class="carta-body">
+            <p>En tu jugada, usalo para robar un regalo bloqueado, aunque ya lo hayan robado 2 veces. El regalo sigue bloqueado, ahora en tus manos.</p>
+            <p>No sirve contra regalos congelados. Lo frenan la Banana, la Súper Bocina y la Estrellita.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-fantasmita.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Fantasmita</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>Antes de empezar una jugada, usalo para abrir un regalo del montón sin decir qué es. Si alguien te lo roba, también lo mira y lo mantiene en secreto.</p>
+            <p>Mientras siga en secreto, los robos no suman al contador. Quien lo tenga puede revelarlo cuando quiera, y desde ese momento empiezan a contar los robos.</p>
+            <p>Si nadie lo reveló, se muestra al final, después de usar el Caparazón Azul.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-doble-chance.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Doble Chance</h3><span class="qty">x2</span></div>
+          <div class="carta-body">
+            <p>Usala antes de empezar una jugada para poder abrir 2 regalos en vez de 1. Los abrís y mirás en secreto, elegís uno y lo mostrás. El otro vuelve cerrado al montón, sin mostrar qué es.</p>
+            <p>Si queda un solo regalo, lo mirás y, si no te gusta, lo devolvés y le robás a otro jugador. Si no podés robar ningún otro regalo, podés robar uno bloqueado.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-lakitu.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Lakitu</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>Usalo para cambiar tu regalo por el de otro jugador, al finalizar un turno y antes de que empiece el siguiente. Se puede usar hasta antes de que empiece el último turno.</p>
+            <p>No sirve con regalos congelados. Lo frenan la Súper Bocina y la Estrellita.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-honguito.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Honguito Dorado</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>Cuando te roban, podés usarlo para recuperar tu regalo en el acto. La recuperación no suma al contador. Si el ladrón hizo un robo normal, ese robo sí sumó, así que el regalo puede volver a tus manos bloqueado. Si el robo fue con una carta, no suma al contador.</p>
+            <p>El ladrón debe robarle a otro jugador o abrir un regalo del montón. Puede frenar el Honguito Dorado si tiene la Súper Bocina o la Estrellita.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img class="flip" src="assets/it-bala.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>La Bala</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>Al empezar tu turno, usala para moverlo 2 turnos más adelante. No se puede usar cuando te roban.</p>
+            <p>Si no quedan 2 jugadores después de vos, elegís entre jugar último o usarla como Bombita.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img class="flip" src="assets/it-bombita.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Bombita</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>Al empezar tu jugada, usala para que los 2 últimos regalos abiertos o robados vuelvan al montón. Los regalos congelados no se ven afectados: si uno de esos 2 regalos está congelado, solo vuelve al montón el otro. Después hacés tu jugada normal y podés tomar uno de los regalos que volvieron al montón.</p>
+            <p>Los jugadores afectados hacen una jugada cada uno, sin recuperar su propio regalo, en el mismo orden en que lo habían sacado originalmente. Si uno de los afectados la frena con la Súper Bocina o la Estrellita, ninguno de los dos regalos vuelve al montón.</p>
+            <p>Si todavía no hay 2 regalos abiertos y es tu turno, podés usarla como La Bala.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-bocina.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Súper Bocina</h3><span class="qty">x2</span></div>
+          <div class="carta-body">
+            <p>Cuando atacan tu regalo, usala para frenar un robo normal, el Caparazón Verde, Lakitu, el Honguito Dorado o la Bombita. Contra la Bombita, salva a los dos afectados.</p>
+            <p>No frena a la Flor de Fuego ni al Caparazón Azul.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-flor-fuego.png" alt="" style="width:40.32px"></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Flor de Fuego</h3><span class="qty">x2</span></div>
+          <div class="carta-body">
+            <p>En tu jugada, usala para robar un regalo congelado. El regalo deja de estar congelado y queda bloqueado en tus manos.</p>
+            <p>Si todavía no hay ningún regalo congelado, al terminar tu jugada podés obligar a un jugador a devolver su regalo al montón. Ese jugador hace una jugada sin recuperar el suyo.</p>
+            <p>Solo la frena la Estrellita.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-flor-hielo.png" alt="" style="width:40.56px"></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Flor de Hielo</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>En tu jugada, después de abrir o robar un regalo, usala sobre ese regalo para congelarlo hasta el final. Nadie lo puede robar, ni cambiar con Lakitu, ni sacar con Bombita o Caparazón Azul.</p>
+            <p>Solo una Flor de Fuego puede descongelarlo y robártelo.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-caparazon-azul.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Caparazón Azul</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>Al final del juego, después del último turno, debés usarlo para cambiar tu regalo por el de cualquier otro jugador.</p>
+            <p>No sirve con regalos congelados y solo lo frena la Estrellita.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="carta">
+        <div class="carta-icon"><div class="carta-item"><img src="assets/it-estrellita.png" alt=""></div></div>
+        <div class="carta-text">
+          <div class="carta-name"><h3>Estrellita</h3><span class="qty">x1</span></div>
+          <div class="carta-body">
+            <p>Cuando atacan tu regalo, podés usarla para frenar el ataque, sea cual sea: un robo normal o cualquier carta, incluidos el Caparazón Azul y la Flor de Fuego. Tiene 3 usos: marcá uno cada vez que la uses.</p>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <footer class="finish">
+    <div class="finish-crowd"><img src="assets/footer-crowd.webp" alt=""></div>
+    <img class="finish-lakitu" src="assets/footer-lakitu.webp" alt="">
+  </footer>
+
+</div>
+</body>
+</html>
