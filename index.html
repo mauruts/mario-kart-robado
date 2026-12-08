@@ -116,7 +116,7 @@ img{border:0}
 
 .step{display:flex;flex-direction:column;align-items:center;gap:30px}
 
-.step-head{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0 10px}
+.step-head{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 .step-title{display:flex;align-items:center;gap:10px}
 
 .step-num{
@@ -139,7 +139,7 @@ img{border:0}
   padding-top:6px;
 }
 
-.step-desc,.step-note{margin:0;font-size:16px;font-weight:500;line-height:normal;text-align:center}
+.step-desc,.step-note{margin:0;font-size:16px;font-weight:400;line-height:normal;text-align:center}
 .step-note{width:100%}
 
 /* Step 1 — two character cards */
@@ -210,8 +210,9 @@ img{border:0}
 .block-cards{position:absolute;top:0;left:50%;transform:translateX(-50%);width:156.819px;height:0}
 .block-cards img{border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.21),0 6px 16px rgba(0,0,0,.14)}
 
-.card-list{list-style:none;margin:50px 0 0;padding:0;display:flex;flex-direction:column;gap:40px}
-.carta{display:flex;gap:10px;align-items:flex-start}
+.card-list{list-style:none;margin:50px 0 0;padding:0;display:flex;flex-direction:column;gap:48px}
+.carta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.carta-head{display:flex;align-items:center;gap:12px;width:100%}
 
 .carta-icon{position:relative;flex:none;width:72px;height:72px}
 .carta-icon::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.1);border-radius:28px}
@@ -224,17 +225,31 @@ img{border:0}
 .carta-item img{display:block;max-width:100%;max-height:100%}
 .carta-item img.flip{transform:scaleX(-1)}
 
-.carta-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding-top:4px}
-.carta-name{display:flex;align-items:center;gap:5px}
-.carta-name h3{margin:0;font-size:16px;font-weight:700;line-height:normal}
+.carta-name{flex:1;min-width:0;display:flex;align-items:center}
+.carta-name h3{margin:0;font-size:20px;font-weight:700;line-height:normal}
+
+/* Notch out of the icon's bottom-right corner. The ring is the section
+   background, not white, so the badge reads as cut out of the tile. */
 .qty{
-  flex:none;width:20px;height:20px;border-radius:50%;
+  position:absolute;right:-4px;bottom:-4px;
+  box-sizing:border-box;
+  width:30px;height:30px;border-radius:50%;
+  border:2px solid var(--yellow);
   background:#000;color:#fff;
-  font-size:10px;font-weight:700;line-height:11px;
+  font-size:13px;font-weight:700;line-height:1;
   display:flex;align-items:center;justify-content:center;
 }
-.carta-body p{margin:0 0 8px;font-size:14px;font-weight:400;line-height:normal}
-.carta-body p:last-child{margin-bottom:0}
+.carta-body{width:100%;display:flex;flex-direction:column;gap:12px}
+.carta-body p{margin:0;font-size:16px;font-weight:400;line-height:normal}
+
+/* Optional caution note under a card's description. */
+.carta-warn{padding-top:4px}
+.carta-warn span{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:6px 8px;border-radius:12px;
+  background:rgba(255,212,0,.6);
+  color:#5a4000;font-size:12px;font-weight:500;line-height:normal;
+}
 
 /* ---------- Finish line ---------- */
 
@@ -433,146 +448,146 @@ img{border:0}
     <ul class="card-list">
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-banana.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Banana</h3><span class="qty">x6</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-banana.png" alt=""></div><span class="qty">x6</span></div>
+          <div class="carta-name"><h3>Banana</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Cuando te roban mediante un robo normal o un Caparazón Verde, usala para frenarlo. Luego, el ladrón hace otra jugada: abre un regalo del montón o roba otro regalo que no sea el tuyo.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-caparazon-verde.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Caparazón Verde</h3><span class="qty">x5</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-caparazon-verde.png" alt=""></div><span class="qty">x5</span></div>
+          <div class="carta-name"><h3>Caparazón Verde</h3></div>
+        </div>
+        <div class="carta-body">
             <p>En tu jugada, usalo para robar un regalo bloqueado, aunque ya lo hayan robado 2 veces. El regalo sigue bloqueado, ahora en tus manos.</p>
             <p>No sirve contra regalos congelados. Lo frenan la Banana, la Súper Bocina y la Estrellita.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-fantasmita.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Fantasmita</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-fantasmita.png" alt=""></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>Fantasmita</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Antes de empezar una jugada, usalo para abrir un regalo del montón sin decir qué es. Si alguien te lo roba, también lo mira y lo mantiene en secreto.</p>
             <p>Mientras siga en secreto, los robos no suman al contador. Quien lo tenga puede revelarlo cuando quiera, y desde ese momento empiezan a contar los robos.</p>
             <p>Si nadie lo reveló, se muestra al final, después de usar el Caparazón Azul.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-doble-chance.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Doble Chance</h3><span class="qty">x2</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-doble-chance.png" alt=""></div><span class="qty">x2</span></div>
+          <div class="carta-name"><h3>Doble Chance</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Usala antes de empezar una jugada para poder abrir 2 regalos en vez de 1. Los abrís y mirás en secreto, elegís uno y lo mostrás. El otro vuelve cerrado al montón, sin mostrar qué es.</p>
             <p>Si queda un solo regalo, lo mirás y, si no te gusta, lo devolvés y le robás a otro jugador. Si no podés robar ningún otro regalo, podés robar uno bloqueado.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-lakitu.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Lakitu</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-lakitu.png" alt=""></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>Lakitu</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Usalo para cambiar tu regalo por el de otro jugador, al finalizar un turno y antes de que empiece el siguiente. Se puede usar hasta antes de que empiece el último turno.</p>
             <p>No sirve con regalos congelados. Lo frenan la Súper Bocina y la Estrellita.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-honguito.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Honguito Dorado</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-honguito.png" alt=""></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>Honguito Dorado</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Cuando te roban, podés usarlo para recuperar tu regalo en el acto. La recuperación no suma al contador. Si el ladrón hizo un robo normal, ese robo sí sumó, así que el regalo puede volver a tus manos bloqueado. Si el robo fue con una carta, no suma al contador.</p>
             <p>El ladrón debe robarle a otro jugador o abrir un regalo del montón. Puede frenar el Honguito Dorado si tiene la Súper Bocina o la Estrellita.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img class="flip" src="assets/it-bala.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>La Bala</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img class="flip" src="assets/it-bala.png" alt=""></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>La Bala</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Al empezar tu turno, usala para moverlo 2 turnos más adelante. No se puede usar cuando te roban.</p>
             <p>Si no quedan 2 jugadores después de vos, elegís entre jugar último o usarla como Bombita.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img class="flip" src="assets/it-bombita.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Bombita</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img class="flip" src="assets/it-bombita.png" alt=""></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>Bombita</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Al empezar tu jugada, usala para que los 2 últimos regalos abiertos o robados vuelvan al montón. Los regalos congelados no se ven afectados: si uno de esos 2 regalos está congelado, solo vuelve al montón el otro. Después hacés tu jugada normal y podés tomar uno de los regalos que volvieron al montón.</p>
             <p>Los jugadores afectados hacen una jugada cada uno, sin recuperar su propio regalo, en el mismo orden en que lo habían sacado originalmente. Si uno de los afectados la frena con la Súper Bocina o la Estrellita, ninguno de los dos regalos vuelve al montón.</p>
             <p>Si todavía no hay 2 regalos abiertos y es tu turno, podés usarla como La Bala.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-bocina.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Súper Bocina</h3><span class="qty">x2</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-bocina.png" alt=""></div><span class="qty">x2</span></div>
+          <div class="carta-name"><h3>Súper Bocina</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Cuando atacan tu regalo, usala para frenar un robo normal, el Caparazón Verde, Lakitu, el Honguito Dorado o la Bombita. Contra la Bombita, salva a los dos afectados.</p>
             <p>No frena a la Flor de Fuego ni al Caparazón Azul.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-flor-fuego.png" alt="" style="width:40.32px"></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Flor de Fuego</h3><span class="qty">x2</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-flor-fuego.png" alt="" style="width:40.32px"></div><span class="qty">x2</span></div>
+          <div class="carta-name"><h3>Flor de Fuego</h3></div>
+        </div>
+        <div class="carta-body">
             <p>En tu jugada, usala para robar un regalo congelado. El regalo deja de estar congelado y queda bloqueado en tus manos.</p>
             <p>Si todavía no hay ningún regalo congelado, al terminar tu jugada podés obligar a un jugador a devolver su regalo al montón. Ese jugador hace una jugada sin recuperar el suyo.</p>
             <p>Solo la frena la Estrellita.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-flor-hielo.png" alt="" style="width:40.56px"></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Flor de Hielo</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-flor-hielo.png" alt="" style="width:40.56px"></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>Flor de Hielo</h3></div>
+        </div>
+        <div class="carta-body">
             <p>En tu jugada, después de abrir o robar un regalo, usala sobre ese regalo para congelarlo hasta el final. Nadie lo puede robar, ni cambiar con Lakitu, ni sacar con Bombita o Caparazón Azul.</p>
             <p>Solo una Flor de Fuego puede descongelarlo y robártelo.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-caparazon-azul.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Caparazón Azul</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-caparazon-azul.png" alt=""></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>Caparazón Azul</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Al final del juego, después del último turno, debés usarlo para cambiar tu regalo por el de cualquier otro jugador.</p>
             <p>No sirve con regalos congelados y solo lo frena la Estrellita.</p>
-          </div>
         </div>
       </li>
 
       <li class="carta">
-        <div class="carta-icon"><div class="carta-item"><img src="assets/it-estrellita.png" alt=""></div></div>
-        <div class="carta-text">
-          <div class="carta-name"><h3>Estrellita</h3><span class="qty">x1</span></div>
-          <div class="carta-body">
+        <div class="carta-head">
+          <div class="carta-icon"><div class="carta-item"><img src="assets/it-estrellita.png" alt=""></div><span class="qty">x1</span></div>
+          <div class="carta-name"><h3>Estrellita</h3></div>
+        </div>
+        <div class="carta-body">
             <p>Cuando atacan tu regalo, podés usarla para frenar el ataque, sea cual sea: un robo normal o cualquier carta, incluidos el Caparazón Azul y la Flor de Fuego. Tiene 3 usos: marcá uno cada vez que la uses.</p>
-          </div>
         </div>
       </li>
 
