@@ -127,7 +127,10 @@ img{border:0}
   font-family:var(--mario);
   font-size:20px;
   display:flex;align-items:center;justify-content:center;
-  padding-top:3px;
+  /* The digits' ink sits high in the line box and carries a right side
+     bearing, so flex centring alone lands them up and to the left. */
+  padding-top:5px;
+  text-indent:.65px;
 }
 
 .step-title h2{
@@ -141,6 +144,7 @@ img{border:0}
 
 .step-desc,.step-note{margin:0;font-size:16px;font-weight:400;line-height:normal;text-align:center}
 .step-note{width:100%}
+.step-notes{display:flex;flex-direction:column;gap:12px;width:100%}
 
 /* Step 1 — two character cards */
 .art-start{width:61.6%;aspect-ratio:228/211.8}
@@ -242,14 +246,8 @@ img{border:0}
 .carta-body{width:100%;display:flex;flex-direction:column;gap:12px}
 .carta-body p{margin:0;font-size:16px;font-weight:400;line-height:normal}
 
-/* Optional caution note under a card's description. */
-.carta-warn{padding-top:4px}
-.carta-warn span{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:6px 8px;border-radius:12px;
-  background:rgba(255,212,0,.6);
-  color:#5a4000;font-size:12px;font-weight:500;line-height:normal;
-}
+/* Footnote reconciling a card's printed wording with the full rule. */
+.carta-body p.carta-nota{font-size:14px;color:rgba(0,0,0,.65)}
 
 /* ---------- Finish line ---------- */
 
@@ -303,7 +301,7 @@ img{border:0}
       <article class="step">
         <div class="step-head">
           <div class="step-title"><span class="step-num">2</span><h2>orden de turnos</h2></div>
-          <p class="step-desc">Todos dan vuelta su carta de personaje. El número define el orden de los turnos.</p>
+          <p class="step-desc">Todos dan vuelta su carta de personaje. El número en la carta define el orden de los turnos.</p>
         </div>
         <div class="art chars">
           <div class="char" style="left:5.405%;background:red">
@@ -329,7 +327,7 @@ img{border:0}
       <article class="step">
         <div class="step-head">
           <div class="step-title"><span class="step-num">3</span><h2>turnos y jugadas</h2></div>
-          <p class="step-desc">Cada jugador tiene su <b>turno</b> y hace una <b>jugada</b>: agarrar un regalo del montón o robarle el regalo a otro jugador.</p>
+          <p class="step-desc">Cada jugador tiene su <b>turno</b> y hace una <b>jugada</b>: agarrar un regalo del montón o robarle el regalo a otro jugador. Los regalos que se agarran del montón se muestran, salvo que una carta indique lo contrario.</p>
         </div>
         <div class="art art-play">
           <div class="rot" style="left:55.692%;top:0;width:36.305%;height:69.724%">
@@ -354,13 +352,16 @@ img{border:0}
             </div>
           </div>
         </div>
-        <p class="step-note">Cuando le roban a un jugador, este pasa a hacer otra jugada. El turno termina cuando alguien abre un regalo del montón.</p>
+<div class="step-notes">
+          <p class="step-note">Cuando un jugador pierde un regalo, hace otra jugada, pero no puede recuperar el mismo regalo de inmediato, salvo que su carta de ítem lo permita.</p>
+          <p class="step-note">Si hay varios jugadores esperando para hacer una jugada, juegan en el orden en que perdieron sus regalos, salvo que una carta indique otro orden. El turno termina cuando nadie queda esperando.</p>
+        </div>
       </article>
 
       <article class="step">
         <div class="step-head">
           <div class="step-title"><span class="step-num">4</span><h2>regalos robados</h2></div>
-          <p class="step-desc">Cada regalo tiene un contador de robos y, después de 2 robos, queda bloqueado.</p>
+          <p class="step-desc">Cada regalo tiene un contador de robos y, después de 2 robos normales, queda bloqueado.</p>
         </div>
         <div class="flow">
           <div class="flow-row">
@@ -387,13 +388,16 @@ img{border:0}
             </div>
           </div>
         </div>
-        <p class="step-note">Las cartas no aumentan ni reinician el contador. El contador de cada regalo se mantiene aunque vuelva al montón o cambie de manos por efecto de una carta. La única excepción es la Flor de Fuego, que bloquea un regalo al descongelarlo.</p>
+        <div class="step-notes">
+          <p class="step-note">Las cartas no aumentan ni reinician el contador. Cada regalo conserva su contador aunque vuelva al montón o cambie de manos por efecto de una carta. La única excepción es la Flor de Fuego, que bloquea un regalo al descongelarlo.</p>
+          <p class="step-note">Solo se puede robar un regalo bloqueado si no hay otra jugada posible o si una carta lo permite. El regalo sigue bloqueado y su contador no cambia.</p>
+        </div>
       </article>
 
       <article class="step">
         <div class="step-head">
           <div class="step-title"><span class="step-num">5</span><h2>cartas</h2></div>
-          <p class="step-desc">Dependiendo de la carta, la podés usar en tu jugada, en tu turno, entre turnos o al final del juego.</p>
+          <p class="step-desc">Dependiendo de la carta, la podés usar durante una jugada, en tu turno, entre turnos o al final del juego.</p>
         </div>
         <div class="art art-fan">
           <div class="rot" style="left:0;top:7.306%;width:29.697%;height:88.215%">
@@ -412,13 +416,13 @@ img{border:0}
             <img src="assets/fan-center.webp" alt="" style="width:88.166%;height:93.467%;box-shadow:0 3px 8px 3px rgba(0,0,0,.1);transform:rotate(5.88deg)">
           </div>
         </div>
-        <p class="step-note">Durante el juego, cada jugador puede usar su carta de ítem una sola vez, excepto la Estrellita, que tiene 3 usos. Cada carta se usa en el momento indicado.</p>
+        <p class="step-note">Cada jugador puede usar su carta de ítem una sola vez, excepto la Estrellita, que tiene 3 usos. Una carta usada se consume, aunque su efecto sea frenado.</p>
       </article>
 
       <article class="step">
         <div class="step-head">
           <div class="step-title"><span class="step-num">6</span><h2>final</h2></div>
-          <p class="step-desc">Después del último turno, el jugador que tenga el Caparazón Azul debe usarlo para cambiar su regalo por el de otro jugador, aunque no quiera. Solo la Estrellita y la Flor de Hielo lo bloquean.</p>
+          <p class="step-desc">Al terminar el último turno, el jugador que tenga el Caparazón Azul debe usarlo para cambiar su regalo por el de otro jugador, aunque no quiera. Solo la Estrellita y la Flor de Hielo lo frenan.</p>
         </div>
         <div class="art art-final">
           <div class="rot" style="left:0;top:0;width:100%;height:100%">
@@ -453,7 +457,7 @@ img{border:0}
           <div class="carta-name"><h3>Banana</h3></div>
         </div>
         <div class="carta-body">
-            <p>Cuando te roban mediante un robo normal o un Caparazón Verde, usala para frenarlo. Luego, el ladrón hace otra jugada: abre un regalo del montón o roba otro regalo que no sea el tuyo.</p>
+            <p>Cuando te roban mediante un robo normal o un Caparazón Verde, usala para frenarlo. Luego, el ladrón hace otra jugada: agarra un regalo del montón o roba otro regalo que no sea el tuyo.</p>
         </div>
       </li>
 
@@ -463,7 +467,7 @@ img{border:0}
           <div class="carta-name"><h3>Caparazón Verde</h3></div>
         </div>
         <div class="carta-body">
-            <p>En tu jugada, usalo para robar un regalo bloqueado, aunque ya lo hayan robado 2 veces. El regalo sigue bloqueado, ahora en tus manos.</p>
+            <p>Durante una jugada, usalo para robar un regalo bloqueado, aunque ya lo hayan robado 2 veces. El regalo sigue bloqueado, ahora en tus manos.</p>
             <p>No sirve contra regalos congelados. Lo frenan la Banana, la Súper Bocina y la Estrellita.</p>
         </div>
       </li>
@@ -474,8 +478,8 @@ img{border:0}
           <div class="carta-name"><h3>Fantasmita</h3></div>
         </div>
         <div class="carta-body">
-            <p>Antes de empezar una jugada, usalo para abrir un regalo del montón sin decir qué es. Si alguien te lo roba, también lo mira y lo mantiene en secreto.</p>
-            <p>Mientras siga en secreto, los robos no suman al contador. Quien lo tenga puede revelarlo cuando quiera, y desde ese momento empiezan a contar los robos.</p>
+            <p>Antes de empezar una jugada, usalo para agarrar un regalo del montón y mirar qué es sin mostrarlo. Si alguien te lo roba, también lo mira y lo mantiene en secreto.</p>
+            <p>El Fantasmita acompaña al regalo, incluso si vuelve al montón. Mientras su contenido siga en secreto, los robos no suman al contador. Quien tenga el regalo puede revelarlo cuando quiera; desde ese momento empiezan a contar los robos normales.</p>
             <p>Si nadie lo reveló, se muestra al final, después de usar el Caparazón Azul.</p>
         </div>
       </li>
@@ -486,8 +490,9 @@ img{border:0}
           <div class="carta-name"><h3>Doble Chance</h3></div>
         </div>
         <div class="carta-body">
-            <p>Usala antes de empezar una jugada para poder abrir 2 regalos en vez de 1. Los abrís y mirás en secreto, elegís uno y lo mostrás. El otro vuelve cerrado al montón, sin mostrar qué es.</p>
-            <p>Si queda un solo regalo, lo mirás y, si no te gusta, lo devolvés y le robás a otro jugador. Si no podés robar ningún otro regalo, podés robar uno bloqueado.</p>
+            <p>Antes de empezar una jugada, usala para mirar 2 regalos en secreto y elegir 1. Pueden ser regalos cerrados del montón o el regalo que tenga el Fantasmita.</p>
+            <p>El regalo que elegís se muestra, salvo que tenga el efecto del Fantasmita: en ese caso, vos decidís si lo revelás. El otro vuelve al montón sin mostrar su contenido.</p>
+            <p>Si queda un solo regalo en el montón, podés mirarlo y, si no te gusta, devolverlo y robarle a otro jugador. Si todos los regalos están bloqueados y no tenés otra jugada posible, podés robar uno bloqueado.</p>
         </div>
       </li>
 
@@ -498,7 +503,7 @@ img{border:0}
         </div>
         <div class="carta-body">
             <p>Usalo para cambiar tu regalo por el de otro jugador, al finalizar un turno y antes de que empiece el siguiente. Se puede usar hasta antes de que empiece el último turno.</p>
-            <p>No sirve con regalos congelados. Lo frenan la Súper Bocina y la Estrellita.</p>
+            <p>No sirve contra regalos congelados. Lo frenan la Súper Bocina y la Estrellita. El Honguito Dorado permite al jugador afectado deshacer el cambio.</p>
         </div>
       </li>
 
@@ -508,8 +513,10 @@ img{border:0}
           <div class="carta-name"><h3>Honguito Dorado</h3></div>
         </div>
         <div class="carta-body">
-            <p>Cuando te roban, podés usarlo para recuperar tu regalo en el acto. La recuperación no suma al contador. Si el ladrón hizo un robo normal, ese robo sí sumó, así que el regalo puede volver a tus manos bloqueado. Si el robo fue con una carta, no suma al contador.</p>
-            <p>El ladrón debe robarle a otro jugador o abrir un regalo del montón. Puede frenar el Honguito Dorado si tiene la Súper Bocina o la Estrellita.</p>
+            <p>Usalo para recuperar tu regalo en el acto cuando te lo roban, lo mandan al montón con la Flor de Fuego o la Bombita, o lo cambian con Lakitu.</p>
+            <p>Recuperarlo no suma al contador. Si te robaron con un robo normal, ese robo sí sumó, así que el regalo puede volver a tus manos bloqueado.</p>
+            <p>Contra la Bombita, recuperás solo tu regalo. Contra Lakitu, el otro jugador también recupera el suyo.</p>
+            <p>Si recuperás un regalo que te robaron, el ladrón puede frenar el Honguito Dorado con la Súper Bocina o la Estrellita. De lo contrario, no puede volver a robar tu regalo y hace otra jugada.</p>
         </div>
       </li>
 
@@ -519,7 +526,7 @@ img{border:0}
           <div class="carta-name"><h3>La Bala</h3></div>
         </div>
         <div class="carta-body">
-            <p>Al empezar tu turno, usala para moverlo 2 turnos más adelante. No se puede usar cuando te roban.</p>
+            <p>Al empezar tu turno, usala para jugar después de los próximos 2 jugadores. No se puede usar cuando te roban.</p>
             <p>Si no quedan 2 jugadores después de vos, elegís entre jugar último o usarla como Bombita.</p>
         </div>
       </li>
@@ -530,8 +537,10 @@ img{border:0}
           <div class="carta-name"><h3>Bombita</h3></div>
         </div>
         <div class="carta-body">
-            <p>Al empezar tu jugada, usala para que los 2 últimos regalos abiertos o robados vuelvan al montón. Los regalos congelados no se ven afectados: si uno de esos 2 regalos está congelado, solo vuelve al montón el otro. Después hacés tu jugada normal y podés tomar uno de los regalos que volvieron al montón.</p>
-            <p>Los jugadores afectados hacen una jugada cada uno, sin recuperar su propio regalo, en el mismo orden en que lo habían sacado originalmente. Si uno de los afectados la frena con la Súper Bocina o la Estrellita, ninguno de los dos regalos vuelve al montón.</p>
+            <p>Al empezar una jugada, usala para que los 2 últimos regalos abiertos o robados que estén en manos de jugadores vuelvan al montón. Después hacés una jugada y podés tomar uno de ellos.</p>
+            <p>Los regalos congelados no se ven afectados: si uno de los 2 está congelado, se revela la Flor de Hielo y solo vuelve al montón el otro.</p>
+            <p>Los jugadores que perdieron sus regalos hacen una jugada cada uno, sin recuperar su propio regalo, en el orden en que lo habían sacado originalmente. Si otro jugador pierde su regalo, se suma a la espera después de los afectados por la Bombita.</p>
+            <p>Si uno de los afectados usa el Honguito Dorado, recupera solo su regalo en el acto. Si usa la Súper Bocina o la Estrellita, protege los dos regalos. Los afectados pueden ponerse de acuerdo antes de anunciar sus defensas.</p>
             <p>Si todavía no hay 2 regalos abiertos y es tu turno, podés usarla como La Bala.</p>
         </div>
       </li>
@@ -553,9 +562,11 @@ img{border:0}
           <div class="carta-name"><h3>Flor de Fuego</h3></div>
         </div>
         <div class="carta-body">
-            <p>En tu jugada, usala para robar un regalo congelado. El regalo deja de estar congelado y queda bloqueado en tus manos.</p>
-            <p>Si todavía no hay ningún regalo congelado, al terminar tu jugada podés obligar a un jugador a devolver su regalo al montón. Ese jugador hace una jugada sin recuperar el suyo.</p>
-            <p>Solo la frena la Estrellita.</p>
+            <p>Durante una jugada, usala para intentar encontrar el regalo protegido por la Flor de Hielo. Elegí el regalo de otro jugador, incluso si está bloqueado.</p>
+            <p>Si está congelado, se revela la Flor de Hielo: robás el regalo, que deja de estar congelado y queda bloqueado en tus manos. El jugador que perdió el regalo hace otra jugada.</p>
+            <p>Si el regalo no está congelado: ese regalo vuelve al montón, hacés otra jugada y luego juega el jugador afectado. Ninguno de los dos puede tomar el regalo devuelto al montón en sus jugadas.</p>
+            <p>Si el jugador atacado usa la Estrellita, frena el ataque y conserva su regalo. Si usa el Honguito Dorado, recupera su regalo del montón en el acto. En cualquiera de los dos casos, hacés otra jugada.</p>
+            <p class="carta-nota"><b>Aclaración:</b> La carta impresa dice «Si no hay ninguno», pero se refiere al regalo elegido: si no está congelado, vuelve al montón, aunque haya otro regalo congelado en la ronda.</p>
         </div>
       </li>
 
@@ -565,8 +576,8 @@ img{border:0}
           <div class="carta-name"><h3>Flor de Hielo</h3></div>
         </div>
         <div class="carta-body">
-            <p>En tu jugada, después de abrir o robar un regalo, usala sobre ese regalo para congelarlo hasta el final. Nadie lo puede robar, ni cambiar con Lakitu, ni sacar con Bombita o Caparazón Azul.</p>
-            <p>Solo una Flor de Fuego puede descongelarlo y robártelo.</p>
+            <p>Usala en secreto para congelar y proteger tu regalo hasta el final. Solo revelás la carta cuando atacan el regalo y querés protegerlo.</p>
+            <p>La Flor de Fuego puede descongelarlo y robártelo. La Flor de Hielo también frena el Caparazón Azul.</p>
         </div>
       </li>
 
@@ -577,7 +588,7 @@ img{border:0}
         </div>
         <div class="carta-body">
             <p>Al final del juego, después del último turno, debés usarlo para cambiar tu regalo por el de cualquier otro jugador.</p>
-            <p>No sirve con regalos congelados y solo lo frena la Estrellita.</p>
+            <p>La Estrellita y la Flor de Hielo lo frenan.</p>
         </div>
       </li>
 
