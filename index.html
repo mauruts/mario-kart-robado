@@ -246,9 +246,6 @@ img{border:0}
 .carta-body{width:100%;display:flex;flex-direction:column;gap:12px}
 .carta-body p{margin:0;font-size:16px;font-weight:400;line-height:normal}
 
-/* Footnote reconciling a card's printed wording with the full rule. */
-.carta-body p.carta-nota{font-size:14px;color:rgba(0,0,0,.65)}
-
 /* ---------- Finish line ---------- */
 
 .finish{
@@ -468,7 +465,7 @@ img{border:0}
         </div>
         <div class="carta-body">
             <p>Durante una jugada, usalo para robar un regalo bloqueado, aunque ya lo hayan robado 2 veces. El regalo sigue bloqueado, ahora en tus manos.</p>
-            <p>No sirve contra regalos congelados. Lo frenan la Banana, la Súper Bocina y la Estrellita.</p>
+            <p>No sirve contra regalos congelados. Lo frenan la Banana, la Súper Bocina, la Flor de Fuego y la Estrellita.</p>
         </div>
       </li>
 
@@ -503,7 +500,7 @@ img{border:0}
         </div>
         <div class="carta-body">
             <p>Usalo para cambiar tu regalo por el de otro jugador, al finalizar un turno y antes de que empiece el siguiente. Se puede usar hasta antes de que empiece el último turno.</p>
-            <p>No sirve contra regalos congelados. Lo frenan la Súper Bocina y la Estrellita. El Honguito Dorado permite al jugador afectado deshacer el cambio.</p>
+            <p>No sirve contra regalos congelados. Lo frenan la Súper Bocina, la Flor de Fuego y la Estrellita. El Honguito Dorado permite deshacer el cambio.</p>
         </div>
       </li>
 
@@ -516,7 +513,7 @@ img{border:0}
             <p>Usalo para recuperar tu regalo en el acto cuando te lo roban, lo mandan al montón con la Flor de Fuego o la Bombita, o lo cambian con Lakitu.</p>
             <p>Recuperarlo no suma al contador. Si te robaron con un robo normal, ese robo sí sumó, así que el regalo puede volver a tus manos bloqueado.</p>
             <p>Contra la Bombita, recuperás solo tu regalo. Contra Lakitu, el otro jugador también recupera el suyo.</p>
-            <p>Si recuperás un regalo que te robaron, el ladrón puede frenar el Honguito Dorado con la Súper Bocina o la Estrellita. De lo contrario, no puede volver a robar tu regalo y hace otra jugada.</p>
+            <p>Si recuperás un regalo que te robaron, el ladrón puede frenar el Honguito Dorado con la Súper Bocina, la Flor de Fuego o la Estrellita. De lo contrario, no puede volver a robar tu regalo y hace otra jugada.</p>
         </div>
       </li>
 
@@ -540,7 +537,7 @@ img{border:0}
             <p>Al empezar una jugada, usala para que los 2 últimos regalos abiertos o robados que estén en manos de jugadores vuelvan al montón. Después hacés una jugada y podés tomar uno de ellos.</p>
             <p>Los regalos congelados no se ven afectados: si uno de los 2 está congelado, se revela la Flor de Hielo y solo vuelve al montón el otro.</p>
             <p>Los jugadores que perdieron sus regalos hacen una jugada cada uno, sin recuperar su propio regalo, en el orden en que lo habían sacado originalmente. Si otro jugador pierde su regalo, se suma a la espera después de los afectados por la Bombita.</p>
-            <p>Si uno de los afectados usa el Honguito Dorado, recupera solo su regalo en el acto. Si usa la Súper Bocina o la Estrellita, protege los dos regalos. Los afectados pueden ponerse de acuerdo antes de anunciar sus defensas.</p>
+            <p>Si uno de los afectados usa el Honguito Dorado, recupera solo su regalo en el acto. Si usa la Súper Bocina, la Flor de Fuego o la Estrellita, protege los dos regalos. Los afectados pueden ponerse de acuerdo antes de anunciar sus defensas.</p>
             <p>Si todavía no hay 2 regalos abiertos y es tu turno, podés usarla como La Bala.</p>
         </div>
       </li>
@@ -562,11 +559,9 @@ img{border:0}
           <div class="carta-name"><h3>Flor de Fuego</h3></div>
         </div>
         <div class="carta-body">
-            <p>Durante una jugada, usala para intentar encontrar el regalo protegido por la Flor de Hielo. Elegí el regalo de otro jugador, incluso si está bloqueado.</p>
-            <p>Si está congelado, se revela la Flor de Hielo: robás el regalo, que deja de estar congelado y queda bloqueado en tus manos. El jugador que perdió el regalo hace otra jugada.</p>
-            <p>Si el regalo no está congelado: ese regalo vuelve al montón, hacés otra jugada y luego juega el jugador afectado. Ninguno de los dos puede tomar el regalo devuelto al montón en sus jugadas.</p>
-            <p>Si el jugador atacado usa la Estrellita, frena el ataque y conserva su regalo. Si usa el Honguito Dorado, recupera su regalo del montón en el acto. En cualquiera de los dos casos, hacés otra jugada.</p>
-            <p class="carta-nota"><b>Aclaración:</b> La carta impresa dice «Si no hay ninguno», pero se refiere al regalo elegido: si no está congelado, vuelve al montón, aunque haya otro regalo congelado en la ronda.</p>
+            <p>Durante una jugada, usala para robar el regalo de otro jugador, incluso si está bloqueado o congelado. El regalo queda bloqueado en tus manos. Si estaba congelado, deja de estarlo.</p>
+            <p>También podés usarla para defender tu regalo de un robo normal, un Caparazón Verde, Lakitu, Honguito Dorado, Bombita u otra Flor de Fuego. Contra la Bombita, protege los dos regalos afectados.</p>
+            <p>La Estrellita y otra Flor de Fuego pueden frenar su ataque. Si lo frenan, ambas cartas se consumen —o se marca un uso de la Estrellita— y hacés otra jugada.</p>
         </div>
       </li>
 
@@ -576,8 +571,9 @@ img{border:0}
           <div class="carta-name"><h3>Flor de Hielo</h3></div>
         </div>
         <div class="carta-body">
-            <p>Usala en secreto para congelar y proteger tu regalo hasta el final. Solo revelás la carta cuando atacan el regalo y querés protegerlo.</p>
-            <p>La Flor de Fuego puede descongelarlo y robártelo. La Flor de Hielo también frena el Caparazón Azul.</p>
+            <p>Cuando atacan tu regalo, podés usarla para frenar el ataque y congelar ese regalo. La carta queda sin usar hasta que decidas revelarla, así que podés guardarla para proteger otro regalo más adelante.</p>
+            <p>Una vez activada, el regalo queda congelado y protegido hasta el final. Solo la Flor de Fuego puede descongelarlo y robarlo.</p>
+            <p>No podés usar la Flor de Hielo para frenar una Flor de Fuego. Sí podés usarla para frenar el Caparazón Azul.</p>
         </div>
       </li>
 
