@@ -215,6 +215,14 @@ img{border:0}
 .block-cards img{border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.21),0 6px 16px rgba(0,0,0,.14)}
 
 .card-list{list-style:none;margin:50px 0 0;padding:0;display:flex;flex-direction:column;gap:48px}
+/* Group heading between clusters of cards: a label with a rule either side. */
+.group-sep{display:flex;align-items:center;gap:16px}
+/* The 48px list gap alone leaves a divider closer to the group above it
+   than to its own cards; the first one already sits below the title. */
+.group-sep:not(:first-child){margin-top:32px}
+.group-sep::before,.group-sep::after{content:"";flex:1;height:1px;background:#000}
+.group-sep span{font-family:var(--mario);font-size:20px;letter-spacing:.04em}
+
 .carta{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .carta-head{display:flex;align-items:center;gap:12px;width:100%}
 
@@ -463,6 +471,8 @@ img{border:0}
 
     <ul class="card-list">
 
+      <li class="group-sep"><span>Basicas</span></li>
+
       <li class="carta">
         <div class="carta-head">
           <div class="carta-icon"><div class="carta-item"><img src="assets/it-banana.png" alt=""></div><span class="qty">x7</span></div>
@@ -484,6 +494,8 @@ img{border:0}
             <p class="carta-nota"><span><b>Diferencia con la carta impresa:</b> ya no son solo la Banana y la Súper Bocina las que lo frenan, también las otras cartas mencionadas acá arriba.</span></p>
         </div>
       </li>
+
+      <li class="group-sep"><span>Intermedias</span></li>
 
       <li class="carta">
         <div class="carta-head">
@@ -572,6 +584,8 @@ img{border:0}
             <p>No frena a la Flor de Fuego ni al Caparazón Azul.</p>
         </div>
       </li>
+
+      <li class="group-sep"><span>Especiales</span></li>
 
       <li class="carta">
         <div class="carta-head">
